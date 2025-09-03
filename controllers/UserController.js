@@ -10,7 +10,7 @@ export class UserController {
             const users = await User.findAll();
             return reply.status(200).send(users);
         } catch (err) {
-            console.error(err);
+            request.log.error(err); // opcional log do erro
             return reply.status(500).send({ message: "Error listing users." });
         }
     }
@@ -26,7 +26,7 @@ export class UserController {
 
             return reply.status(200).send(user)
         } catch (err) {
-            request.log.error(err); // opcional log do erro
+            request.log.error(err);
             return reply.status(500).send({ message: "Error listing user." });
         }
     }
@@ -40,6 +40,7 @@ export class UserController {
             })
             return reply.status(201).send(user);
         } catch (err) {
+            request.log.error(err);
             return reply.status(500).send({ message: "Error creating user." });
         }
     }
@@ -55,9 +56,10 @@ export class UserController {
                 return reply.status(404).send({ message: "User not found." });
             }
 
-            user.update({ name, password })
-            return reply.status(200).send({ message: "user updated with sucess!!!" });
+            await user.update({ name, password })
+            return reply.status(200).send({ user });
         } catch (err) {
+            request.log.error(err);
             return reply.status(500).send({ message: "Error updated user." });
         }
     }
@@ -71,10 +73,11 @@ export class UserController {
                 return reply.status(404).send({ message: "User not found." });
             }
 
-            user.destroy();
-            return reply.status(200).send({message: "User deleted with sucess!!!"})
-        } catch (err){
-            return reply.status(500).send({message: "Error deleted user."})
+            await user.destroy();
+            return reply.status(200).send({ message: "User deleted with sucess!!!" })
+        } catch (err) {
+            request.log.error(err);
+            return reply.status(500).send({ message: "Error deleted user." })
         }
     }
 
