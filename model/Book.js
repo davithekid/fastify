@@ -10,7 +10,7 @@ Books.init({
         primaryKey: true,
         autoIncrement: true
     },
-    tittle: {
+    title: {
         type: DataTypes.STRING(255),
         allowNull: false,
     },
@@ -19,7 +19,8 @@ Books.init({
         allowNull: false,
     },
     status: {
-        type: DataTypes.ENUM("disponivel", "indisponivel", "emprestado"), defaultValue: 'disponivel',
+        type: DataTypes.ENUM("available", "unpending", "borrowed"),
+        defaultValue: "available",
         allowNull: false
     },
     user_id: {
@@ -28,6 +29,6 @@ Books.init({
     }
 }, {
     sequelize,
-    tableName: 'livros',
+    tableName: 'books',
     timestamps: false
 })
