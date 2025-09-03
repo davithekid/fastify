@@ -1,4 +1,5 @@
 import fastify from "fastify";
+import userRoutes from "./routes/user.js";
 
 const app = fastify({
     logger: {
@@ -10,7 +11,9 @@ const app = fastify({
 
 app.get('/', (request, reply) => {
     // fastify understand JSONS!!!
-    return reply.status(200).send({message: "Hello World!!!"});
+    return reply.status(200).send({ message: "Hello World!!!" });
 })
+
+await userRoutes(app);
 
 export default app;
