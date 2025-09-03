@@ -6,8 +6,8 @@ export default class LivroController {
         try {
             const books = await Book.findAll();
             return reply.status(200).send(books);
-        } catch (err) {
-            return reply.status(500).send({ error: "Error to founded books" })
+        } catch (error) {
+            return reply.status(500).send({ error: "Failed to fetch books" })
         }
     }
 
@@ -17,43 +17,43 @@ export default class LivroController {
             const book = await Book.findByPk(id);
 
                if(!book) {
-                return reply.status(404).send({err: "Book not found."})
+                return reply.status(404).send({error: "Book not found."})
             }
 
             return reply.status(200).send(book)
-        } catch (err) {
-            return reply.status(500).send({err: "Error to get book by id"});
+        } catch (error) {
+            return reply.status(500).send({error: "Failed to fetch book by id"});
         }
     }
 
     static async create(request, reply) {
         try {
-            const { tittle, owner } = request.body;
+            const { title, owner } = request.body;
             const book = await Book.create({
-                tittle, owner
+                title, owner
             })
             return reply.status(201).send(book);
-        } catch (err) {
-            return reply.status(500).send({ err: "Error to create book" });
+        } catch (error) {
+            return reply.status(500).send({ error: "Failed to create book" });
         }
     }
 
     static async update(request, reply) {
         try {
             const { id } = request.params;
-            const { tittle, owner } = request.body;
+            const { title, owner } = request.body;
 
             const book = await Book.findByPk(id);
             if (!book) {
-                return reply.status(404).send({ err: "Book not found." })
+                return reply.status(404).send({ error: "Book not found." })
             }
 
             await book.update({
-                tittle, owner
+                title, owner
             })
             reply.status(200).send(book);
-        } catch (err) {
-            return reply.status(500).send({ err: "Err to updated book." })
+        } catch (error) {
+            return reply.status(500).send({ error: "Error updating book." })
         }
     }
 
@@ -62,13 +62,13 @@ export default class LivroController {
             const { id } = request.params;
             const book = await Book.findByPk(id);
             if (!book) {
-                return reply.status(404).send({ err: "Book not found." })
+                return reply.status(404).send({ error: "Book not found." })
             }
 
             await book.destroy();
-            return reply.status(200).send({ message: "Deleted with success!!!" })
-        } catch (err) {
-            return reply.status(500).send({ err: "Err to deleted book" })
+            return reply.status(200).send({ message: "Successfully deleted!!!" })
+        } catch (error) {
+            return reply.status(500).send({ error: "Error deleting book" })
         }
     }
 }
