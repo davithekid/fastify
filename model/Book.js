@@ -18,7 +18,7 @@ Books.init({
         type: DataTypes.STRING(255),
         allowNull: false,
     },
-    status: {
+    status: {               
         type: DataTypes.ENUM("available", "unavailable", "borrowed"),
         defaultValue: "available",
         allowNull: false

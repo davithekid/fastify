@@ -1,6 +1,8 @@
 import fastify from "fastify";
 import userRoutes from "./routes/user.js";
 import livroRoutes from './routes/book.js'
+import borrodedRoutes from "./routes/borrowed.js";
+import totalBerrowedRoutes from "./routes/totalBerrowed.js";
 
 const app = fastify({
     logger: {
@@ -17,5 +19,7 @@ app.get('/', (request, reply) => {
 
 await userRoutes(app);
 await livroRoutes(app);
+await borrodedRoutes(app);
+await totalBerrowedRoutes(app);
 
 export default app;
