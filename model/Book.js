@@ -19,7 +19,7 @@ Books.init({
         allowNull: false,
     },
     status: {
-        type: DataTypes.ENUM("available", "unpending", "borrowed"),
+        type: DataTypes.ENUM("available", "unavailable", "borrowed"),
         defaultValue: "available",
         allowNull: false
     },
