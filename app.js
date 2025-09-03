@@ -1,5 +1,6 @@
 import fastify from "fastify";
 import userRoutes from "./routes/user.js";
+import livroRoutes from './routes/book.js'
 
 const app = fastify({
     logger: {
@@ -15,5 +16,6 @@ app.get('/', (request, reply) => {
 })
 
 await userRoutes(app);
+await livroRoutes(app);
 
 export default app;
