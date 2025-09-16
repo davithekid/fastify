@@ -1,4 +1,4 @@
-# Livrary API
+# Library API
 
 ## Requirements
 - [x] User CRUD
