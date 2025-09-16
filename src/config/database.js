@@ -13,14 +13,17 @@ const sequelize = new Sequelize(
     })
 
 export const connectDB = async () => {
+  try {
+    await sequelize.authenticate();
+    console.log('Connection has been established successfully.');
 
-    try {
-        await sequelize.authenticate();
-        console.log('Connection has been established successfully.');
-    } catch (error) {
-        console.error('Unable to connect to the database:', error);
-        process.exit(1)
-    }
-}
+    // cria as tabelas se não existirem
+    await sequelize.sync({ alter: true }); 
+    console.log('Tabelas sincronizadas com o banco!');
+  } catch (error) {
+    console.error('Unable to connect to the database:', error);
+    process.exit(1);
+  }
+};
 
 export default sequelize;
